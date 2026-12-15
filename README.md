@@ -34,9 +34,19 @@ front, by name, when a declared ticker or field isn't registered.
 | [`kama-trend`](kama-trend) | Trend following | any 1 | OHLCV close | Runnable |
 | [`volatility-regime-trend-filter`](volatility-regime-trend-filter) | Trend following | any 1 | OHLCV close | Runnable |
 | [`multi-horizon-trend-ensemble`](multi-horizon-trend-ensemble) | Momentum | any 1 | OHLCV close | Runnable |
+| [`fundamentals-value-tilt`](fundamentals-value-tilt) | Value | basket, 2+ | Fundamentals (P/E, P/B, EV/EBITDA) | Placeholder -- needs fundamentals data |
+| [`options-skew-signal`](options-skew-signal) | Options | any 1 | Options chain (put/call IV) | Placeholder -- needs options chain data |
+| [`news-sentiment-momentum`](news-sentiment-momentum) | Sentiment | any 1 | News/text sentiment feed | Placeholder -- needs a sentiment feed |
+| [`macro-regime-allocation`](macro-regime-allocation) | Macro | basket, 2+ | Macro series (yield curve, PMI, CPI) | Placeholder -- needs macro series |
 
-*(This table is filled in as each policy lands; see the open PRs on #99 for
-the planned placeholder policies, still to come.)*
+All 10 OHLCV policies announced on #99 are in. The four placeholders
+above exist to record data requirements this platform cannot yet
+satisfy: each refuses to construct, naming the missing data (see each
+one's README and tests), rather than running on a silent fallback. See
+[`docs/platform-changes-needed.md`](docs/platform-changes-needed.md) for
+what it would take for the platform itself to enforce that refusal
+*before* import, the way `check_data_requirements` already does for
+OHLCV.
 
 ## Develop and test
 
@@ -48,15 +58,11 @@ uv sync
 uv run pytest
 ```
 
-The repo-level `tests/test_library.py` discovers every project, validates
-its manifest against Core's `investment_platform_core.manifest` contract,
+The repo-level `tests/test_library.py` (run from the repo root with
+`uv sync && uv run pytest`) discovers every project, validates its
+manifest against Core's `investment_platform_core.manifest` contract,
 and runs a short synthetic backtest of each runnable (non-placeholder)
-policy:
-
-```bash
-uv sync
-uv run pytest
-```
+policy.
 
 ## License
 
