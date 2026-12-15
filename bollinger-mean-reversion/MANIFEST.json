@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "name": "BollingerMeanReversion",
+  "description": "Buy when the close drops below the lower Bollinger Band, exit when it reverts to the middle band.",
+  "parameters": [
+    {"name": "window", "type": "int", "default": 20, "min": 2, "description": "SMA/band lookback window, in bars."},
+    {"name": "num_std", "type": "float", "default": 2.0, "min": 0.01, "description": "Number of standard deviations for the lower band."}
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 25
+  },
+  "info": {
+    "family": "mean-reversion",
+    "references": [
+      "Bollinger, J. (2001). Bollinger on Bollinger Bands. McGraw-Hill."
+    ]
+  }
+}

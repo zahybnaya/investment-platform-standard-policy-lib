@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "name": "DualMomentum",
+  "description": "Relative momentum picks the best performer in a basket; absolute momentum decides whether to hold it or sit in cash.",
+  "parameters": [
+    {
+      "name": "lookback_bars",
+      "type": "int",
+      "default": 252,
+      "min": 2,
+      "description": "Trailing window, in bars, used for both the relative ranking and the absolute-momentum sign."
+    },
+    {
+      "name": "rebalance_every",
+      "type": "int",
+      "default": 21,
+      "min": 1,
+      "description": "Bars between rebalance checks."
+    }
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": {"min": 2},
+    "constructor_arg": "tickers"
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 260
+  },
+  "info": {
+    "family": "momentum",
+    "references": [
+      "Antonacci, G. (2014). Dual Momentum Investing: An Innovative Strategy for Higher Returns with Lower Risk. McGraw-Hill."
+    ]
+  }
+}

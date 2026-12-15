@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "name": "KAMATrend",
+  "description": "Kaufman's Adaptive Moving Average trend filter: long above KAMA, flat at or below it.",
+  "parameters": [
+    {"name": "er_period", "type": "int", "default": 10, "min": 2, "description": "Efficiency-ratio lookback period, in bars."},
+    {"name": "fast_period", "type": "int", "default": 2, "min": 1, "description": "Fastest EMA period KAMA can approach in a strongly trending market."},
+    {"name": "slow_period", "type": "int", "default": 30, "min": 1, "description": "Slowest EMA period KAMA can approach in a choppy market."}
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 60
+  },
+  "info": {
+    "family": "trend-following",
+    "references": [
+      "Kaufman, P. J. (1995). Smarter Trading: Improving Performance in Changing Markets. McGraw-Hill."
+    ]
+  }
+}

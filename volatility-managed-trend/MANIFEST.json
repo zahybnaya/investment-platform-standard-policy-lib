@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "name": "VolatilityManagedTrend",
+  "description": "SMA trend signal with position size scaled inversely to trailing realized volatility, targeting a fixed annualized volatility.",
+  "parameters": [
+    {"name": "window", "type": "int", "default": 200, "min": 2, "description": "SMA lookback window, in bars."},
+    {"name": "target_vol", "type": "float", "default": 0.15, "min": 0.0001, "description": "Target annualized volatility (e.g. 0.15 = 15%)."},
+    {"name": "vol_lookback_bars", "type": "int", "default": 20, "min": 2, "description": "Bars used to estimate trailing realized volatility."},
+    {"name": "rebalance_band", "type": "float", "default": 0.1, "min": 0.0001, "max": 0.9999, "description": "Minimum change in target weight before rebalancing (reduces turnover)."}
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 220
+  },
+  "info": {
+    "family": "trend-following",
+    "references": [
+      "Moreira, A., & Muir, T. (2017). Volatility-Managed Portfolios. Journal of Finance, 72(4), 1611-1644."
+    ]
+  }
+}

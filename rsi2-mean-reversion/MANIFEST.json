@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "name": "RSI2MeanReversion",
+  "description": "Buy a short-horizon RSI(2) oversold dip only in an established uptrend; exit on an RSI rebound.",
+  "parameters": [
+    {"name": "rsi_period", "type": "int", "default": 2, "min": 1, "description": "RSI lookback period, in bars."},
+    {"name": "buy_threshold", "type": "float", "default": 10.0, "min": 0, "max": 100, "description": "RSI level below which a dip is considered oversold."},
+    {"name": "sell_threshold", "type": "float", "default": 70.0, "min": 0, "max": 100, "description": "RSI level above which the position is exited."},
+    {"name": "trend_filter_window", "type": "int", "default": 200, "min": 2, "description": "SMA window; only buy dips while price is above this SMA."}
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 205
+  },
+  "info": {
+    "family": "mean-reversion",
+    "references": [
+      "Connors, L., & Alvarez, C. (2008). Short Term Trading Strategies That Work. TradingMarkets Publishing Group."
+    ]
+  }
+}
