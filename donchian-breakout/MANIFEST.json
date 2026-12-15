@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "name": "DonchianBreakout",
+  "description": "Donchian channel breakout: buy on a new entry_window-bar high, exit on a new exit_window-bar low.",
+  "parameters": [
+    {"name": "entry_window", "type": "int", "default": 20, "min": 2, "description": "Bars defining the entry breakout high."},
+    {"name": "exit_window", "type": "int", "default": 10, "min": 1, "description": "Bars defining the exit breakdown low."}
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["high", "low", "close"],
+    "warmup_bars": 25
+  },
+  "info": {
+    "family": "trend-following",
+    "references": [
+      "Dennis, R., & Eckhardt, W. (1983). The original Turtle Trading system (unpublished trading rules).",
+      "Faith, C. M. (2007). Way of the Turtle: The Secret Methods that Turned Ordinary People into Legendary Traders. McGraw-Hill."
+    ]
+  }
+}
