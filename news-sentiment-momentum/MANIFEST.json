@@ -1,0 +1,33 @@
+{
+  "format_version": 1,
+  "name": "NewsSentimentMomentum",
+  "description": "Placeholder: trades on news/text sentiment momentum. Needs a per-ticker news sentiment feed this platform does not yet register.",
+  "parameters": [
+    {"name": "sentiment_lookback_bars", "type": "int", "default": 5, "min": 1, "description": "Bars over which the sentiment score is averaged."},
+    {"name": "sentiment_threshold", "type": "float", "default": 0.2, "min": 0.0, "description": "Minimum absolute average sentiment score required to act."}
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 0
+  },
+  "info": {
+    "status": "placeholder",
+    "family": "sentiment",
+    "required_data": {
+      "kind": "news_sentiment",
+      "fields": ["sentiment_score", "article_count"],
+      "frequency": "daily (or intraday), per ticker",
+      "description": "News/text sentiment scores are not a data kind this platform's DataManager registers today -- only OHLCV bars are. This manifest's `data` block above is a thin OHLCV placeholder (unused); the real requirement is this `required_data` block."
+    },
+    "references": [
+      "Tetlock, P. C. (2007). Giving Content to Investor Sentiment: The Role of Media in the Stock Market. Journal of Finance, 62(3), 1139-1168.",
+      "Ke, Z. T., Kelly, B. T., & Xiu, D. (2019). Predicting Returns with Text Data. NBER Working Paper No. 26186."
+    ]
+  }
+}

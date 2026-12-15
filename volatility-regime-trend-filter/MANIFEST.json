@@ -1,0 +1,28 @@
+{
+  "format_version": 1,
+  "name": "VolatilityRegimeTrendFilter",
+  "description": "SMA trend signal gated by a realized-volatility regime: trades only below a trailing volatility percentile cutoff, else sits in cash.",
+  "parameters": [
+    {"name": "trend_window", "type": "int", "default": 200, "min": 2, "description": "SMA lookback window, in bars."},
+    {"name": "vol_lookback_bars", "type": "int", "default": 20, "min": 2, "description": "Bars used to estimate each day's trailing realized volatility."},
+    {"name": "regime_window", "type": "int", "default": 252, "min": 2, "description": "Bars of volatility history used to estimate the regime percentile."},
+    {"name": "high_vol_percentile", "type": "float", "default": 0.75, "min": 0.0001, "max": 0.9999, "description": "Percentile of trailing volatility above which the regime is considered high-vol."}
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 280
+  },
+  "info": {
+    "family": "trend-following",
+    "references": [
+      "Hamilton, J. D. (1989). A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle. Econometrica, 57(2), 357-384.",
+      "Kritzman, M., Page, S., & Turkington, D. (2012). Regime Shifts: Implications for Dynamic Strategies. Financial Analysts Journal, 68(3), 22-39."
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": 1,
+  "name": "OptionsSkewSignal",
+  "description": "Placeholder: trades on the options implied-volatility skew (put-call IV spread). Needs options chain data this platform does not yet register.",
+  "parameters": [
+    {
+      "name": "skew_lookback_bars",
+      "type": "int",
+      "default": 20,
+      "min": 1,
+      "description": "Bars over which the IV skew signal is smoothed."
+    }
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 0
+  },
+  "info": {
+    "status": "placeholder",
+    "family": "options",
+    "required_data": {
+      "kind": "options_chain",
+      "fields": ["atm_call_iv", "atm_put_iv", "expiry", "strike"],
+      "frequency": "daily, per ticker, per near-term expiry",
+      "description": "Options chain implied volatility is not a data kind this platform's DataManager registers today -- only OHLCV bars are. This manifest's `data` block above is a thin OHLCV placeholder (unused); the real requirement is this `required_data` block."
+    },
+    "references": [
+      "Xing, Y., Zhang, X., & Zhao, R. (2010). What Does the Individual Option Volatility Smirk Tell Us About Future Equity Returns? Journal of Financial and Quantitative Analysis, 45(3), 641-662.",
+      "Bali, T. G., & Hovakimian, A. (2009). Volatility Spreads and Expected Stock Returns. Management Science, 55(11), 1797-1812."
+    ]
+  }
+}

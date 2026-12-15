@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "name": "MacroRegimeAllocation",
+  "description": "Placeholder: allocates across a basket based on a macro regime (yield curve, ISM/PMI, inflation). Needs macro series this platform does not yet register.",
+  "parameters": [
+    {"name": "rebalance_every", "type": "int", "default": 21, "min": 1, "description": "Bars between rebalance checks."}
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": {"min": 2},
+    "constructor_arg": "tickers"
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 0
+  },
+  "info": {
+    "status": "placeholder",
+    "family": "macro",
+    "required_data": {
+      "kind": "macro_series",
+      "fields": ["yield_curve_10y2y", "ism_pmi", "cpi_surprise"],
+      "frequency": "monthly (macro releases), not per-ticker",
+      "description": "Macroeconomic series are not a data kind this platform's DataManager registers today -- only per-ticker OHLCV bars are, and these series are not per-ticker at all. This manifest's `data` block above is a thin OHLCV placeholder (unused); the real requirement is this `required_data` block."
+    },
+    "references": [
+      "Estrella, A., & Mishkin, F. S. (1998). Predicting U.S. Recessions: Financial Variables as Leading Indicators. Review of Economics and Statistics, 80(1), 45-61.",
+      "Ilmanen, A. (2011). Expected Returns: An Investor's Guide to Harvesting Market Rewards. Wiley."
+    ]
+  }
+}
