@@ -1,0 +1,37 @@
+{
+  "format_version": 1,
+  "name": "TimeSeriesMomentum",
+  "description": "Absolute momentum: long when the trailing total return is positive, flat otherwise, rebalanced on a fixed schedule.",
+  "parameters": [
+    {
+      "name": "lookback_bars",
+      "type": "int",
+      "default": 252,
+      "min": 2,
+      "description": "Trailing window, in bars, used to compute the total-return sign."
+    },
+    {
+      "name": "rebalance_every",
+      "type": "int",
+      "default": 21,
+      "min": 1,
+      "description": "Bars between rebalance checks (default ~1 trading month)."
+    }
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 260
+  },
+  "info": {
+    "family": "momentum",
+    "references": [
+      "Moskowitz, T. J., Ooi, Y. H., & Pedersen, L. H. (2012). Time Series Momentum. Journal of Financial Economics, 104(2), 228-250."
+    ]
+  }
+}

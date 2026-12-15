@@ -1,0 +1,19 @@
+[project]
+name = "multi-horizon-trend-ensemble"
+version = "0.1.0"
+description = "PLACEHOLDER_DESCRIPTION"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["investment-platform-core"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+investment-platform-core = { git = "https://github.com/zahybnaya/investment-platform-core.git", rev = "032c616" }
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
