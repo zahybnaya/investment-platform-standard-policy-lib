@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "name": "InverseVolatilityRiskParity",
+  "description": "Weights a fixed ticker basket inversely to trailing realized volatility, so each contributes roughly equal risk rather than equal capital.",
+  "parameters": [
+    {"name": "vol_lookback_bars", "type": "int", "default": 60, "min": 2, "description": "Bars used to estimate each ticker's trailing realized volatility."},
+    {"name": "rebalance_every", "type": "int", "default": 21, "min": 1, "description": "Bars between rebalance checks."},
+    {"name": "rebalance_band", "type": "float", "default": 0.05, "min": 0.0001, "max": 0.9999, "description": "Minimum per-ticker weight drift before rebalancing that ticker."}
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": {"min": 2},
+    "constructor_arg": "tickers"
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 65
+  },
+  "info": {
+    "family": "risk-parity",
+    "references": [
+      "Qian, E. (2005). Risk Parity Portfolios: Efficient Portfolios Through True Diversification. PanAgora Asset Management.",
+      "Maillard, S., Roncalli, T., & Teiletche, J. (2010). The Properties of Equally Weighted Risk Contribution Portfolios. Journal of Portfolio Management, 36(4), 60-70."
+    ]
+  }
+}

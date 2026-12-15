@@ -1,7 +1,7 @@
 [project]
 name = "bollinger-mean-reversion"
 version = "0.1.0"
-description = "PLACEHOLDER_DESCRIPTION"
+description = "Bollinger Band mean-reversion policy"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["investment-platform-core"]

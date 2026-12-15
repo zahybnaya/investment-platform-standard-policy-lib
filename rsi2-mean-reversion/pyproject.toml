@@ -1,7 +1,7 @@
 [project]
 name = "rsi2-mean-reversion"
 version = "0.1.0"
-description = "PLACEHOLDER_DESCRIPTION"
+description = "RSI(2) mean-reversion policy"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["investment-platform-core"]

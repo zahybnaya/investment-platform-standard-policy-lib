@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "name": "MultiHorizonTrendEnsemble",
+  "description": "Votes the sign of trailing returns across several lookback windows (short/medium/long) rather than one fixed window.",
+  "parameters": [
+    {"name": "horizons", "type": "str", "default": "20,60,120,252", "description": "Comma-separated lookback windows (bars), at least 2, each a positive integer."},
+    {"name": "vote_threshold", "type": "float", "default": 0.5, "min": 0.0001, "max": 1.0, "description": "Minimum net vote fraction in [-1, 1] required to act (0.5 = a clear majority)."}
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 260
+  },
+  "info": {
+    "family": "momentum",
+    "references": [
+      "Hurst, B., Ooi, Y. H., & Pedersen, L. H. (2017). A Century of Evidence on Trend-Following Investing. Journal of Portfolio Management, 44(1), 15-29."
+    ]
+  }
+}

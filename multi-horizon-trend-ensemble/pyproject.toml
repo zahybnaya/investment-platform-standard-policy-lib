@@ -1,7 +1,7 @@
 [project]
 name = "multi-horizon-trend-ensemble"
 version = "0.1.0"
-description = "PLACEHOLDER_DESCRIPTION"
+description = "Multi-horizon trend ensemble policy"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["investment-platform-core"]

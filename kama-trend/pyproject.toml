@@ -1,7 +1,7 @@
 [project]
 name = "kama-trend"
 version = "0.1.0"
-description = "PLACEHOLDER_DESCRIPTION"
+description = "Kaufman Adaptive Moving Average trend policy"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["investment-platform-core"]

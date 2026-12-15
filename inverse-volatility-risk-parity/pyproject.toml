@@ -1,7 +1,7 @@
 [project]
 name = "inverse-volatility-risk-parity"
 version = "0.1.0"
-description = "PLACEHOLDER_DESCRIPTION"
+description = "Inverse-volatility risk-parity basket policy"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["investment-platform-core"]
