@@ -1,0 +1,18 @@
+[project]
+name = "investment-platform-standard-policy-lib"
+version = "0.1.0"
+description = "Dev/test harness for the standard policy library (not itself a policy project)"
+requires-python = ">=3.10"
+dependencies = ["investment-platform-core"]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+investment-platform-core = { git = "https://github.com/zahybnaya/investment-platform-core.git", rev = "032c616" }
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the repo-level manifest and synthetic-backtest suite
+        run: uv run pytest -q
+      - name: Run each policy project's own test suite
+        run: |
+          set -e
+          for dir in */; do
+            dir="${dir%/}"
+            if [ -f "$dir/pyproject.toml" ] && [ -f "$dir/MANIFEST.json" ]; then
+              echo "::group::$dir"
+              (cd "$dir" && uv run --group dev pytest -q)
+              echo "::endgroup::"
+            fi
+          done
