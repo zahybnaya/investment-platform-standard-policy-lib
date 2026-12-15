@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "name": "TrendFollowing",
+  "description": "Simple-moving-average trend filter: fully invested while price is above its SMA, in cash at or below it.",
+  "parameters": [
+    {
+      "name": "window",
+      "type": "int",
+      "default": 200,
+      "min": 1,
+      "description": "SMA lookback window, in bars."
+    }
+  ],
+  "tickers": {
+    "supported": "*",
+    "per_instance": 1,
+    "constructor_arg": null
+  },
+  "data": {
+    "bar_size": "1d",
+    "fields": ["close"],
+    "warmup_bars": 200
+  },
+  "info": {
+    "family": "trend-following",
+    "source": "Copied and ported to the manifest contract from zahybnaya/trend-following-policy",
+    "references": [
+      "Moskowitz, T., Ooi, Y.H., Pedersen, L.H. (2012). Time Series Momentum. Journal of Financial Economics."
+    ]
+  }
+}
