@@ -24,6 +24,10 @@ front, by name, when a declared ticker or field isn't registered.
 | Policy | Family | Tickers | Data needed | Status |
 |---|---|---|---|---|
 | [`trend-following`](trend-following) | Trend following | any 1 | OHLCV close | Runnable |
+| [`time-series-momentum`](time-series-momentum) | Momentum | any 1 | OHLCV close | Runnable |
+| [`dual-momentum`](dual-momentum) | Momentum | basket, 2+ | OHLCV close | Runnable |
+| [`volatility-managed-trend`](volatility-managed-trend) | Trend following | any 1 | OHLCV close | Runnable |
+| [`donchian-breakout`](donchian-breakout) | Trend following | any 1 | OHLCV high/low/close | Runnable |
 
 *(This table is filled in as each policy lands; see the open PRs on #99 for
 the rest of the planned 10 OHLCV policies plus placeholders.)*
